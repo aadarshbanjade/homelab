@@ -1,0 +1,10 @@
+[Unit]
+Description=Restic Backup
+RequiresMountsFor=/mnt/backup
+
+[Service]
+Type=oneshot
+User=apps
+Group=apps
+Environment=RESTIC_PASSWORD_FILE=/etc/restic/password
+ExecStart=/usr/bin/restic -r /mnt/backup/apps backup /home/apps/app_data/immich --exclude /home/apps/app_data/immich/postgres/19

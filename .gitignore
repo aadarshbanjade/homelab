@@ -1,0 +1,13 @@
+# Environment files with real secrets
+.env
+*.env.local
+
+# Keys and certificates
+*.key
+*.pem
+*.crt
+
+# Application data and caches
+app_data/
+data/
+cache/
