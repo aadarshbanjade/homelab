@@ -17,7 +17,7 @@ Proxmox Host: pve (192.168.1.85)
   │     ├── 238.5 GB NVMe (OS + local-lvm thinpool)
   │     └── 931.5 GB HDD (LUKS encrypted ─▶ /mnt/backup ─▶ NFS export)
   └── VM 100: apps (192.168.1.93)
-        ├── OS: Debian 13 (trixie), 6 vCPU, 8 GB RAM, 23 GB disk
+        ├── OS: Debian 13 (trixie), 6 vCPU, 8 GB RAM, 141 GB disk
         ├── NFS Mount: 192.168.1.85:/mnt/backup ─▶ /mnt/backup
         ├── Docker Compose:
         │     ├── Immich (server, machine-learning, valkey, postgres+vectorchord)
@@ -30,7 +30,7 @@ Proxmox Host: pve (192.168.1.85)
 | Host | Role | IP Address | Specs |
 | :--- | :--- | :--- | :--- |
 | `pve` | Proxmox VE Hypervisor, NFS, Tailscale | `192.168.1.85/24` (GW `192.168.1.254`) | Intel Core i5-8265U (8 vCPUs), 16 GB RAM, 238.5 GB NVMe, 931.5 GB HDD |
-| `apps` (VM 100) | Docker Application Host | `192.168.1.93/24` | 6 vCPUs (`x86-64-v2-AES`), 8200 MB RAM, 23 GB disk |
+| `apps` (VM 100) | Docker Application Host | `192.168.1.93/24` | 6 vCPUs (`x86-64-v2-AES`), 8200 MB RAM, 141 GB disk |
 
 ## Repository Layout
 
@@ -124,7 +124,7 @@ Create a Debian 13 (`trixie`) cloud-init VM with:
 - **VMID**: `100`
 - **CPU**: `6` cores (`x86-64-v2-AES`)
 - **Memory**: `8200` MB
-- **Disk**: `23G` on `local-lvm` (`virtio-scsi-single`, `iothread=1`)
+- **Disk**: `141G` on `local-lvm` (`virtio-scsi-single`, `iothread=1`)
 - **Network**: `virtio` on `vmbr0`, `firewall=1`, static IP `192.168.1.93/24`
 - **Start at boot**: `onboot: 1`
 
